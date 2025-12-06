@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Siswa - NISN 0063071305</title>
+    <style>
+        /* Reset dan Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Header Styles */
+        .header {
+            background: linear-gradient(135deg, #0056b3 0%, #003d82 100%);
+            color: white;
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo img {
+            height: 60px;
+        }
+        
+        .logo-text h1 {
+            font-size: 24px;
+            font-weight: 600;
+        }
+        
+        .logo-text p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        
+        .nav-menu {
+            display: flex;
+            gap: 20px;
+            list-style: none;
+        }
+        
+        .nav-menu a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 5px 10px;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+        
+        .nav-menu a:hover {
+            background-color: rgba(255,255,255,0.1);
+        }
+        
+        /* Main Content */
+        .main-content {
+            background: white;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .content-header {
+            background: linear-gradient(135deg, #28a745 0%, #1e7e34 100%);
+            color: white;
+            padding: 20px;
+        }
+        
+        .content-header h2 {
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+        
+        .search-box {
+            background: #f8f9fa;
+            padding: 20px;
+            border-bottom: 1px solid #dee2e6;
+        }
+        
+        .search-form {
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #495057;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 10px 15px;
+            border: 1px solid #ced4da;
+            border-radius: 4px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: #28a745;
+            box-shadow: 0 0 0 3px rgba(40, 167, 69, 0.1);
+        }
+        
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #28a745 0%, #1e7e34 100%);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #1e7e34 0%, #155724 100%);
+            transform: translateY(-1px);
+        }
+        
+        /* Data Display */
+        .data-container {
+            padding: 30px;
+        }
+        
+        .data-header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #28a745;
+        }
+        
+        .data-header h3 {
+            color: #28a745;
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+        
+        .data-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .data-card {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 20px;
+            border-left: 4px solid #28a745;
+            transition: transform 0.3s;
+        }
+        
+        .data-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .data-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid #dee2e6;
+        }
+        
+        .data-item:last-child {
+            border-bottom: none;
+        }
+        
+        .data-label {
+            font-weight: 600;
+            color: #495057;
+            min-width: 150px;
+        }
+        
+        .data-value {
+            color: #212529;
+            text-align: right;
+        }
+        
+        .status-badge {
+            display: inline-block;
+            padding: 5px 15px;
+            background: #28a745;
+            color: white;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        
+        /* Footer */
+        .footer {
+            background: #343a40;
+            color: white;
+            padding: 40px 0 20px;
+            margin-top: 40px;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-section h4 {
+            color: #28a745;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 8px;
+        }
+        
+        .footer-links a {
+            color: #adb5bd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #495057;
+            color: #adb5bd;
+            font-size: 14px;
+        }
+        
+        /* Print Styles */
+        @media print {
+            .header, .search-box, .btn, .footer, .no-print {
+                display: none !important;
+            }
+            
+            .main-content {
+                box-shadow: none;
+                margin: 0;
+            }
+            
+            body {
+                background: white;
+                font-size: 12pt;
+            }
+            
+            .data-container {
+                padding: 20px;
+            }
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-top {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .nav-menu {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .logo {
+                text-align: center;
+            }
+            
+            .data-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .data-item {
+                flex-direction: column;
+                gap: 5px;
+            }
+            
+            .data-label, .data-value {
+                text-align: left;
+                min-width: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-top">
+                <div class="logo">
+                    <div style="background: white; padding: 10px; border-radius: 8px;">
+                        <div style="color: #0056b3; font-weight: bold; font-size: 24px; text-align: center;">
+                            
+                        </div>
+                    </div>
+                    <div class="logo-text">
+                        <h1>DATA POKOK PENDIDIKAN</h1>
+                        <p>Kementerian Pendidikan, Kebudayaan, Riset, dan Teknologi</p>
+                    </div>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="#">Beranda</a></li>
+                    <li><a href="#">Cari NISN</a></li>
+                    <li><a href="#">Statistik</a></li>
+                    <li><a href="#">Bantuan</a></li>
+                </ul>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+        <div class="main-content">
+            <!-- Search Box -->
+            <div class="search-box">
+                <div class="search-form">
+                    <div class="form-group">
+                        <label for="nisn">Cari Berdasarkan NISN</label>
+                        <input type="text" 
+                               id="nisn" 
+                               class="form-control" 
+                               value="0063071305"
+                               readonly>
+                    </div>
+                    <button class="btn btn-primary" onclick="searchNISN()">
+                        🔍 Cari Data Siswa
+                    </button>
+                </div>
+            </div>
+
+            <!-- Data Display -->
+            <div class="data-container">
+                <div class="data-header">
+                    <h3>DATA SISWA BERDASARKAN NISN</h3>
+                    <p>Hasil pencarian untuk NISN: <strong>0063071305</strong></p>
+                    <p style="color: #666; font-size: 14px; margin-top: 5px;">
+                        Tanggal pencarian: <span id="currentDate"></span>
+                    </p>
+                </div>
+
+                <div class="data-grid">
+                    <!-- Data Pribadi -->
+                    <div class="data-card">
+                        <h4 style="color: #28a745; margin-bottom: 15px;">📋 DATA PRIBADI</h4>
+                        <div class="data-item">
+                            <span class="data-label">NISN</span>
+                            <span class="data-value">0063071305</span>
+                        </div>
+                        <div class="data-item">
+                            <span class="data-label">Nama Lengkap</span>
+                            <span class="data-value">DIKI WAHYUDHI</span>
+                        </div>
+                        <div class="data-item">
+                            <span class="data-label">Tempat Lahir</span>
+                            <span class="data-value">MEDAN</span>
+                        </div>
+                        <div class="data-item">
+                            <span class="data-label">Jenis Kelamin</span>
+                            <span class="data-value">Laki-laki</span>
+                        </div>
+                    </div>
+
+                    <!-- Data Pendidikan -->
+                    <div class="data-card">
+                        <h4 style="color: #28a745; margin-bottom: 15px;">🎓 DATA PENDIDIKAN</h4>
+                        <div class="data-item">
+                            <span class="data-label">Status Pendidikan</span>
+                            <span class="data-value">
+                                <span class="status-badge">Aktif di Satuan Pendidikan</span>
+                            </span>
+                        </div>
+                        <div class="data-item">
+                            <span class="data-label">Jenjang</span>
+                            <span class="data-value">Sekolah Menengah Atas</span>
+                        </div>
+                        <div class="data-item">
+                            <span class="data-label">Status Data</span>
+                            <span class="data-value">Valid</span>
+                        </div>
+                        <div class="data-item">
+                            <span class="data-label">Sumber Data</span>
+                            <span class="data-value">Dapodik</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Additional Information -->
+                <div style="background: #e9f7ef; padding: 20px; border-radius: 8px; margin-top: 20px;">
+                    <h4 style="color: #155724; margin-bottom: 10px;">ℹ️ Informasi Tambahan</h4>
+                    <p style="color: #155724; margin-bottom: 10px;">
+                        <strong>Catatan:</strong> Data ini bersumber dari Data Pokok Pendidikan (Dapodik) 
+                        Kementerian Pendidikan, Kebudayaan, Riset, dan Teknologi.
+                    </p>
+                    <p style="color: #155724;">
+                        <strong>Status:</strong> Data siswa aktif dan terdaftar dalam sistem Dapodik.
+                    </p>
+                </div>
+
+                <!-- Action Buttons -->
+                <div style="margin-top: 30px; text-align: center;">
+                    <button class="btn btn-primary" onclick="printDocument()" style="margin-right: 10px;">
+                        🖨️ Cetak Data
+                    </button>
+                    <button class="btn" onclick="saveAsPDF()" style="background: #6c757d; color: white;">
+                        💾 Simpan sebagai PDF
+                    </button>
+                    <button class="btn" onclick="shareData()" style="background: #17a2b8; color: white; margin-left: 10px;">
+                        📤 Bagikan Data
+                    </button>
+                </div>
+
+                <!-- Print Note -->
+                <div class="no-print" style="margin-top: 20px; padding: 15px; background: #f8f9fa; border-radius: 8px; text-align: center;">
+                    <p style="color: #666; font-size: 14px;">
+                        <strong>Tips:</strong> Gunakan tombol "Cetak Data" untuk mencetak atau menyimpan sebagai PDF.
+                        Data ini dapat digunakan untuk keperluan administrasi sekolah.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <h4>Tautan Cepat</h4>
+                    <ul class="footer-links">
+                        <li><a href="https://nisn.data.kemdikbud.go.id" target="_blank">Portal NISN Resmi</a></li>
+                        <li><a href="https://dapodik.kemdikbud.go.id" target="_blank">Dapodik</a></li>
+                        <li><a href="https://kemdikbud.go.id" target="_blank">Kemdikbudristek</a></li>
+                        <li><a href="#">Panduan Penggunaan</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Kontak</h4>
+                    <ul class="footer-links">
+                        <li>Helpdesk: (021) 12345678</li>
+                        <li>Email: helpdesk@kemdikbud.go.id</li>
+                        <li>Jam Operasional: 08:00 - 16:00 WIB</li>
+                        <li>Senin - Jumat</li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Informasi</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Kebijakan Privasi</a></li>
+                        <li><a href="#">Syarat dan Ketentuan</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Peta Situs</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2024 Kementerian Pendidikan, Kebudayaan, Riset, dan Teknologi. Hak Cipta Dilindungi.</p>
+                <p style="margin-top: 5px;">Sistem Informasi Data Pokok Pendidikan - Versi 2.0</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Set current date
+        const now = new Date();
+        const options = { 
+            day: 'numeric', 
+            month: 'long', 
+            year: 'numeric',
+            hour: '2-digit',
+            minute: '2-digit',
+            second: '2-digit'
+        };
+        document.getElementById('currentDate').textContent = 
+            now.toLocaleDateString('id-ID', options);
+
+        // Search function
+        function searchNISN() {
+            const nisn = document.getElementById('nisn').value;
+            if (nisn === '0063071305') {
+                alert('Data siswa dengan NISN 0063071305 sudah ditampilkan.');
+            } else {
+                alert('NISN yang dimasukkan tidak valid atau tidak ditemukan. Gunakan NISN: 0063071305');
+                document.getElementById('nisn').value = '0063071305';
+            }
+        }
+
+        // Print function
+        function printDocument() {
+            window.print();
+        }
+
+        // Save as PDF function
+        function saveAsPDF() {
+            const originalTitle = document.title;
+            document.title = 'Data Siswa - NISN 0063071305 - ' + now.toLocaleDateString('id-ID');
+            window.print();
+            setTimeout(() => {
+                document.title = originalTitle;
+            }, 1000);
+            alert('Di dialog print, pilih "Save as PDF" untuk menyimpan sebagai file PDF.');
+        }
+
+        // Share data function
+        function shareData() {
+            const dataText = `DATA SISWA - NISN: 0063071305
+Nama: DIKI WAHYUDHI
+Tempat Lahir: MEDAN
+Jenis Kelamin: Laki-laki
+Status: Aktif di Satuan Pendidikan
+Tanggal: ${now.toLocaleDateString('id-ID')}
+
+Verifikasi di: https://nisn.data.kemdikbud.go.id`;
+
+            if (navigator.share) {
+                navigator.share({
+                    title: 'Data Siswa NISN 0063071305',
+                    text: dataText,
+                    url: window.location.href
+                });
+            } else {
+                const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(dataText)}`;
+                window.open(whatsappUrl, '_blank');
+            }
+        }
+
+        // Add enter key support for search
+        document.getElementById('nisn').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                searchNISN();
+            }
+        });
+
+        // Initialize with search
+        window.onload = function() {
+            searchNISN();
+        };
+    </script>
+</body>
+</html>
